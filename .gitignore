@@ -1,0 +1,9 @@
+# Secrets — never commit
+.env
+
+# Private deploy notes (not for the public repo)
+DEPLOY-NOTES.md
+
+# Caddy runtime data (if persisted locally)
+caddy_data/
+caddy_config/

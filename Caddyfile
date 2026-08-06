@@ -1,0 +1,17 @@
+# Reverse proxy for the EC2: routes by hostname on port 80.
+# Origin is HTTP only — TLS is terminated at Cloudflare (Flexible SSL),
+# so we disable Caddy's automatic HTTPS.
+{
+  auto_https off
+  admin off
+}
+
+# Main portfolio site
+http://davidfreire.dev.br, http://www.davidfreire.dev.br {
+  reverse_proxy portfolio:80
+}
+
+# doc-miner scraper API + dashboard
+http://scraper.davidfreire.dev.br {
+  reverse_proxy doc-miner:8000
+}

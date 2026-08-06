@@ -1,0 +1,36 @@
+# EC2 production topology: Caddy (reverse proxy on :80) + portfolio + doc-miner
+# on a shared Docker network. Place next to Caddyfile and a prod .env (Neon + R2).
+#
+# Cloudflare terminates TLS (Flexible SSL) and connects to this host on port 80 only;
+# Caddy then routes by Host header to the two backends.
+services:
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - portfolio
+      - doc-miner
+    networks:
+      - web
+
+  portfolio:
+    image: ghcr.io/dfreire052/portfolio:latest
+    restart: unless-stopped
+    networks:
+      - web
+
+  doc-miner:
+    image: ghcr.io/dfreire052/doc-miner:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - web
+
+networks:
+  web:
+    name: web
